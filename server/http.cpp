@@ -85,6 +85,22 @@ static std::string to_lower(const std::string& s) {
     return out;
 }
 
+// 从 Authorization: Bearer <token> 中取出 token；没有或格式不对返回空串
+static std::string extract_bearer_token(const HttpRequest& req) {
+    auto it = req.headers.find("authorization");
+    if (it == req.headers.end()) {
+        return "";
+    }
+    const std::string& value = it->second;
+    if (value.size() <= 7) {
+        return "";
+    }
+    if (to_lower(value.substr(0, 7)) != "bearer ") {
+        return "";
+    }
+    return trim(value.substr(7));
+}
+
 // 把全数字字符串解析成无符号整数，失败返回 false
 static bool parse_size(const std::string& text, std::size_t& out) {
     if (text.empty() || text.size() > 20) {
@@ -243,17 +259,17 @@ static std::string read_file(const std::string& path) {
     return ss.str();
 }
 
-// 拼装错误响应体：{code, msg}
-static std::string make_error_json(int code, const std::string& msg) {
+// 拼装错误响应体：{ok:false, msg}
+static std::string make_error_json(const std::string& msg) {
     nlohmann::json body;
-    body["code"] = code;
+    body["ok"] = false;
     body["msg"] = msg;
     return body.dump();
 }
 
 // 发送 JSON 错误响应
 static void send_json_error(int fd, int status, const std::string& msg) {
-    send_http_response(fd, status, "application/json; charset=utf-8", make_error_json(status, msg), true);
+    send_http_response(fd, status, "application/json; charset=utf-8", make_error_json(msg), true);
 }
 
 // 有限排空输入缓冲区：最多丢弃 1 MiB 或 200 毫秒
@@ -322,7 +338,7 @@ static ParseResult parse_http_request(int fd, HttpRequest& req) {
     }
 
     // 5. Body
-    if (req.method == "POST" && !has_content_length) {
+    if (req.method == "POST" && !has_content_length && !body.empty()) {
         return ParseResult::BadRequest;  // POST 必须带 Content-Length
     }
     if (has_content_length) {
@@ -365,15 +381,18 @@ static const StaticFile kStaticFiles[] = {
 };
 
 // API 路由表
-using ApiHandler = std::string (*)(const std::string&, AppState&);
+// need_auth 为 true 时，先校验 Authorization: Bearer <token>
+using ApiHandler = ApiResponse (*)(const std::string&, const ApiContext&, AppState&);
 struct ApiRoute {
     const char* method;
     const char* path;
+    bool need_auth;
     ApiHandler handler;
 };
 static const ApiRoute kApiRoutes[] = {
-    {"POST", "/api/register", handle_api_register},
-    {"POST", "/api/login", handle_api_login},
+    {"POST", "/api/register", false, handle_api_register},
+    {"POST", "/api/login", false, handle_api_login},
+    {"POST", "/api/logout", true, handle_api_logout},
 };
 
 // 路由分发，返回实际发送的状态码（用于日志）
@@ -402,9 +421,21 @@ static int dispatch_request(int fd, const HttpRequest& req, AppState& state) {
                 send_json_error(fd, 405, "方法不允许");
                 return 405;
             }
-            std::string resp = route.handler(req.body, state);
-            send_http_response(fd, 200, "application/json; charset=utf-8", resp, true);
-            return 200;
+
+            ApiContext ctx;
+            ctx.token = extract_bearer_token(req);
+            if (route.need_auth) {
+                ctx.username = authenticate(ctx.token, state);
+                if (ctx.username.empty()) {
+                    send_json_error(fd, 401, "未登录或登录已失效");
+                    return 401;
+                }
+            }
+
+            ApiResponse resp = route.handler(req.body, ctx, state);
+            send_http_response(fd, resp.status, "application/json; charset=utf-8",
+                               resp.body, true);
+            return resp.status;
         }
     }
 

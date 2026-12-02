@@ -4,13 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <title>Chat Lab 网页版 - 登录</title>
+    <title>Chat Lab 网页版</title>
     <!-- 引用外部 CSS -->
     <link rel="stylesheet" href="/style.css">
 </head>
 
 <body>
-    <div class="container">
+    <!-- 登录 / 注册视图 -->
+    <div class="container" id="login-view">
         <h2>欢迎来到 Chat Lab</h2>
         <input type="text" id="username" placeholder="请输入用户名" autocomplete="off">
         <input type="password" id="password" placeholder="请输入密码">
@@ -20,6 +21,18 @@
         </div>
         <div id="message"></div>
     </div>
+
+    <!-- 已登录后的占位视图；聊天界面在阶段 2.4 实现 -->
+    <div class="container hidden" id="chat-view">
+        <h2>Chat Lab</h2>
+        <p class="user-line">已登录：<span id="current-user"></span></p>
+        <p class="hint">聊天界面将在阶段 2.4 实现。</p>
+        <div class="btn-group">
+            <button id="btn-logout">登出</button>
+        </div>
+        <div id="chat-message"></div>
+    </div>
+
     <!-- 引用外部 JS -->
     <script src="/app.js"></script>
 </body>

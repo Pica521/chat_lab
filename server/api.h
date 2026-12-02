@@ -1,8 +1,28 @@
 #pragma once
+
 #include <string>
 
 struct AppState;
 
-// 处理业务逻辑，返回响应的 Body (JSON)
-std::string handle_api_register(const std::string& body, AppState& state);
-std::string handle_api_login(const std::string& body, AppState& state);
+// 鉴权上下文：token 来自 Authorization: Bearer <token>；
+// username 由服务端校验 token 后填入，业务函数相信请求体里的身份字段。
+struct ApiContext {
+    std::string token;
+    std::string username;
+};
+
+// 业务处理结果：HTTP 状态码 + JSON 响应体
+struct ApiResponse {
+    int status = 200;
+    std::string body;
+};
+
+// 注册、登录不要求鉴权
+ApiResponse handle_api_register(const std::string& body, const ApiContext& ctx, AppState& state);
+ApiResponse handle_api_login(const std::string& body, const ApiContext& ctx, AppState& state);
+
+// 登出：删除 ctx.token 对应的会话
+ApiResponse handle_api_logout(const std::string& body, const ApiContext& ctx, AppState& state);
+
+// 校验 token 并刷新最后活跃时间；成功返回用户名，失败返回空串
+std::string authenticate(const std::string& token, AppState& state);

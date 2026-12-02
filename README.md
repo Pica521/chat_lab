@@ -3,7 +3,7 @@
 一个用 C++17 实现的类 QQ 聊天软件。
 
 - 阶段一：命令行聊天（已完成）
-- 阶段二：网页版聊天（待实现）
+- 阶段二：网页版聊天（进行中）
 - 阶段三：文件传输（待实现）
 
 ## 1.目录结构
@@ -176,3 +176,23 @@ python3 tests/stress_test.py
 - CLI 输入输出交错。
 - 未实现心跳，无法检测被 `docker pause` 冻结的客户端。
 - 未实现文件传输。
+
+## 10. 网页版（阶段二）
+
+阶段二在同一个服务端进程里增加了一个手写的 HTTP 服务端（端口 8080）。
+
+```bash
+./build/http_server          # 在项目根目录启动（静态文件按相对路径读取）
+```
+
+浏览器打开 `http://127.0.0.1:8080/`，可以注册、登录；登录成功后 token 保存在 `localStorage`，刷新仍保持登录。
+
+当前已实现：
+
+- `POST /api/register`、`POST /api/login`、`POST /api/logout`
+- 密码加盐哈希、Bearer token 鉴权、401 统一处理
+- 请求头上限 16 KiB、请求体上限 64 KiB
+
+阶段 2.4 将加入聊天界面与长轮询；接口细节见 [docs/protocol.md](docs/protocol.md)。
+
+注意：用户、token、消息都在内存里，重启 `http_server` 后需要重新注册。

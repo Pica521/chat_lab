@@ -63,3 +63,34 @@ button {
     color: red;
     min-height: 20px;
 }
+
+/* 登录后的占位视图 */
+.hidden {
+    display: none;
+}
+
+.user-line {
+    margin: 8px 0;
+    color: #333;
+}
+
+.hint {
+    margin: 6px 0 16px;
+    color: #777;
+    font-size: 13px;
+}
+
+#btn-logout {
+    width: 100%;
+    background-color: #e74c3c;
+}
+
+#btn-logout:hover {
+    background-color: #c0392b;
+}
+
+#chat-message {
+    margin-top: 15px;
+    font-size: 14px;
+    min-height: 20px;
+}
