@@ -22,14 +22,25 @@
         <div id="message"></div>
     </div>
 
-    <!-- 已登录后的占位视图；聊天界面在阶段 2.4 实现 -->
+    <!-- 聊天视图 -->
     <div class="container hidden" id="chat-view">
-        <h2>Chat Lab</h2>
-        <p class="user-line">已登录：<span id="current-user"></span></p>
-        <p class="hint">聊天界面将在阶段 2.4 实现。</p>
-        <div class="btn-group">
+        <div class="chat-header">
+            <h2>Chat Lab</h2>
+            <span class="user-line">已登录：<span id="current-user"></span></span>
             <button id="btn-logout">登出</button>
         </div>
+
+        <div class="online-line" id="online-line">在线：—</div>
+
+        <div class="message-list" id="message-list"></div>
+
+        <div class="target-list" id="target-list"></div>
+
+        <div class="chat-input">
+            <input type="text" id="chat-content" placeholder="输入消息，回车发送" maxlength="4096" autocomplete="off">
+            <button id="btn-send">发送</button>
+        </div>
+
         <div id="chat-message"></div>
     </div>
 

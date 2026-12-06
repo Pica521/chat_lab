@@ -64,24 +64,38 @@ button {
     min-height: 20px;
 }
 
-/* 登录后的占位视图 */
 .hidden {
-    display: none;
+    display: none !important;
 }
 
-.user-line {
-    margin: 8px 0;
-    color: #333;
+/* 聊天视图 */
+#chat-view {
+    width: 560px;
+    text-align: left;
 }
 
-.hint {
-    margin: 6px 0 16px;
-    color: #777;
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-header h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.chat-header .user-line {
+    flex: 1;
+    margin: 0;
     font-size: 13px;
+    color: #555;
 }
 
 #btn-logout {
-    width: 100%;
+    width: auto;
+    padding: 6px 12px;
+    font-size: 13px;
     background-color: #e74c3c;
 }
 
@@ -89,8 +103,81 @@ button {
     background-color: #c0392b;
 }
 
-#chat-message {
-    margin-top: 15px;
+.online-line {
+    margin: 10px 0;
+    color: #555;
+    font-size: 13px;
+}
+
+.message-list {
+    height: 280px;
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #fafafa;
+}
+
+.msg {
+    margin: 4px 0;
     font-size: 14px;
-    min-height: 20px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.msg.self {
+    color: #1565c0;
+}
+
+.msg.private {
+    color: #6a1b9a;
+}
+
+.chat-input {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.target-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.target {
+    width: auto;
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 14px;
+    background-color: #e4e6eb;
+    color: #333;
+}
+
+.target.active {
+    background-color: #1877f2;
+    color: #fff;
+}
+
+.chat-input input {
+    flex: 1;
+    width: auto;
+    margin: 0;
+}
+
+.chat-input button {
+    width: auto;
+    padding: 8px 14px;
+    background-color: #1877f2;
+}
+
+.chat-input button:hover {
+    background-color: #166fe5;
+}
+
+#chat-message {
+    margin-top: 10px;
+    font-size: 13px;
+    min-height: 18px;
 }

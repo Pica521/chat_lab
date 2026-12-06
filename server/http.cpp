@@ -393,6 +393,8 @@ static const ApiRoute kApiRoutes[] = {
     {"POST", "/api/register", false, handle_api_register},
     {"POST", "/api/login", false, handle_api_login},
     {"POST", "/api/logout", true, handle_api_logout},
+    {"POST", "/api/send", true, handle_api_send},
+    {"GET", "/api/messages", true, handle_api_messages},
 };
 
 // 路由分发，返回实际发送的状态码（用于日志）
@@ -424,6 +426,7 @@ static int dispatch_request(int fd, const HttpRequest& req, AppState& state) {
 
             ApiContext ctx;
             ctx.token = extract_bearer_token(req);
+            ctx.query = req.query;
             if (route.need_auth) {
                 ctx.username = authenticate(ctx.token, state);
                 if (ctx.username.empty()) {
