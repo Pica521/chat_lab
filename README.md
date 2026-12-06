@@ -185,14 +185,16 @@ python3 tests/stress_test.py
 ./build/http_server          # 在项目根目录启动（静态文件按相对路径读取）
 ```
 
-浏览器打开 `http://127.0.0.1:8080/`，可以注册、登录；登录成功后 token 保存在 `localStorage`，刷新仍保持登录。
+浏览器打开 `http://127.0.0.1:8080/`，可以注册、登录，进入聊天界面收发群聊和私聊。登录 token 存在 `sessionStorage`，刷新保持登录，每个标签页独立。
 
 当前已实现：
 
 - `POST /api/register`、`POST /api/login`、`POST /api/logout`
+- `POST /api/send`、`GET /api/messages`（长轮询，空闲时最多挂起 5 秒）
 - 密码加盐哈希、Bearer token 鉴权、401 统一处理
-- 请求头上限 16 KiB、请求体上限 64 KiB
+- 请求头上限 16 KiB、请求体上限 64 KiB、单条消息上限 4 KiB
+- 在线列表（最近 30 秒有请求）、群发/私聊、消息日志保留最近 1000 条
 
-阶段 2.4 将加入聊天界面与长轮询；接口细节见 [docs/protocol.md](docs/protocol.md)。
+接口细节见 [docs/protocol.md](docs/protocol.md)。
 
-注意：用户、token、消息都在内存里，重启 `http_server` 后需要重新注册。
+注意：用户、token、消息都在内存里，重启 `http_server` 后需要重新注册；关页面不会主动登出，约 30 秒后从在线列表消失。

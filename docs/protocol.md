@@ -229,7 +229,7 @@ ERROR 消息的 PAYLOAD 格式：
 | 请求体 | 64 KiB | 413 |
 | 用户名 | 1~32 字节，`[A-Za-z0-9_]` | 422 |
 | 密码 | 1~64 字节 | 422 |
-| 单条消息内容 | 4 KiB（2.4 起） | 422 |
+| 单条消息内容 | 4 KiB | 422 |
 
 说明：没有 `Content-Length` 时按空 body 处理（RFC 7230）；如果已经读到数据却没有声明长度，返回 400。
 
@@ -269,10 +269,16 @@ ERROR 消息的 PAYLOAD 格式：
 
 失败：401（没有 token 或 token 已失效）。
 
-#### 阶段 2.4 预留
+#### POST /api/send
 
-- `POST /api/send`：`{"to":"*"|"用户名","content":"..."}`，返回 `{"ok":true,"id":N}`。
-- `GET /api/messages?since=N`：长轮询，返回 `{"ok":true,"messages":[...],"users":[...],"last_id":N}`。
+请求头：`Authorization: Bearer <token>`。
+
+请求：
+```json
+{"to":"*","content":"hello"}
+```
+to 为 "*" 表示群发，否则是已注册用户名；
+content 长度 1~4096 字节。
 
 ### 9.3 状态码
 
@@ -281,7 +287,7 @@ ERROR 消息的 PAYLOAD 格式：
 | 200 | 成功 | 正常请求 |
 | 400 | 格式错误 | 请求行/头部非法、JSON 非法、`Content-Length` 非法 |
 | 401 | 未认证 | 没有 token、token 失效、密码错误 |
-| 404 | 不存在 | 路径不在路由表 |
+| 404 | 不存在 | 路径不在路由表;私聊目标用户不存在 |
 | 405 | 方法不允许 | 路径存在但方法不对 |
 | 409 | 冲突 | 用户名已被注册 |
 | 413 | 请求体过大 | 超过 64 KiB |
