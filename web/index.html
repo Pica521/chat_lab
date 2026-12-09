@@ -5,7 +5,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <title>Chat Lab 网页版</title>
-    <!-- 引用外部 CSS -->
     <link rel="stylesheet" href="/style.css">
 </head>
 
@@ -13,8 +12,8 @@
     <!-- 登录 / 注册视图 -->
     <div class="container" id="login-view">
         <h2>欢迎来到 Chat Lab</h2>
-        <input type="text" id="username" placeholder="请输入用户名" autocomplete="off">
-        <input type="password" id="password" placeholder="请输入密码">
+        <input type="text" id="username" placeholder="请输入用户名" autocomplete="off" maxlength="32">
+        <input type="password" id="password" placeholder="请输入密码" maxlength="64">
         <div class="btn-group">
             <button id="btn-login">登录</button>
             <button id="btn-register">注册</button>
@@ -31,10 +30,12 @@
         </div>
 
         <div class="online-line" id="online-line">在线：—</div>
-
-        <div class="message-list" id="message-list"></div>
+        <div class="conversation-title" id="conversation-title">当前会话：群发</div>
 
         <div class="target-list" id="target-list"></div>
+        <div class="notice hidden" id="notice"></div>
+
+        <div class="message-list" id="message-list"></div>
 
         <div class="chat-input">
             <input type="text" id="chat-content" placeholder="输入消息，回车发送" maxlength="4096" autocomplete="off">
@@ -44,7 +45,6 @@
         <div id="chat-message"></div>
     </div>
 
-    <!-- 引用外部 JS -->
     <script src="/app.js"></script>
 </body>
 

@@ -181,3 +181,38 @@ button {
     font-size: 13px;
     min-height: 18px;
 }
+
+.conversation-title {
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.notice {
+    margin: 8px 0;
+    padding: 6px 10px;
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    border-radius: 4px;
+    color: #8d6e00;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.notice:hover {
+    background: #fff3cd;
+}
+
+.badge {
+    display: inline-block;
+    min-width: 16px;
+    padding: 0 4px;
+    margin-left: 4px;
+    border-radius: 8px;
+    background: #e53935;
+    color: #fff;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+}
