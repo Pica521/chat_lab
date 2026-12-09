@@ -3,7 +3,7 @@
 一个用 C++17 实现的类 QQ 聊天软件。
 
 - 阶段一：命令行聊天（已完成）
-- 阶段二：网页版聊天（进行中）
+- 阶段二：网页版聊天（已完成）
 - 阶段三：文件传输（待实现）
 
 ## 1.目录结构
@@ -19,13 +19,18 @@ chat_lab/
 │   ├── net.h / net.cpp     # send_all / recv_exact / FdGuard
 │   └── protocol.h / .cpp   # 帧结构、编解码、消息类型、错误码
 ├── server/
-│   └── main.cpp            # 服务端：accept、线程、在线表、业务逻辑
+│   ├── main.cpp            # 阶段一：服务端：accept、线程、在线表、业务逻辑
+│   ├── http_main.cpp       # 阶段二：HTTP 服务端入口（accept + 每连接一线程）
+│   ├── http.h/.cpp         # HTTP 解析、上限、路由、鉴权入口、响应、日志
+│   ├── api.h/.cpp          # 业务：注册/登录/登出/发送/拉取消息
+│   └── state.h             # AppState：用户表、token 表、消息日志、条件变量
 ├── client/
 │   └── main.cpp            # 命令行客户端
 ├── tests/
 │   ├── protocol_test.cpp   # 协议层单元测试
 │   ├── client_stub.py      # 端到端功能测试
-│   └── stress_test.py      # 压力与边界测试
+│   ├── stress_test.py      # 压力与边界测试
+│   └── http_test.py        # HTTP 边界测试
 ├── docker/
 │   └── Dockerfile          # 客户端容器镜像
 ├── scripts/
