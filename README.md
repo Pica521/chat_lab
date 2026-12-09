@@ -176,6 +176,8 @@ python3 tests/stress_test.py
 - CLI 输入输出交错。
 - 未实现心跳，无法检测被 `docker pause` 冻结的客户端。
 - 未实现文件传输。
+- 网页版状态在内存，重启 `http_server` 后需要重新注册。
+- 网页版不主动登出，关页面后约 60 秒从在线列表消失。
 
 ## 10. 网页版（阶段二）
 
@@ -193,8 +195,8 @@ python3 tests/stress_test.py
 - `POST /api/send`、`GET /api/messages`（长轮询，空闲时最多挂起 5 秒）
 - 密码加盐哈希、Bearer token 鉴权、401 统一处理
 - 请求头上限 16 KiB、请求体上限 64 KiB、单条消息上限 4 KiB
-- 在线列表（最近 30 秒有请求）、群发/私聊、消息日志保留最近 1000 条
+- 在线列表（最近 60 秒有请求）、群发/私聊、消息日志保留最近 1000 条
 
 接口细节见 [docs/protocol.md](docs/protocol.md)。
 
-注意：用户、token、消息都在内存里，重启 `http_server` 后需要重新注册；关页面不会主动登出，约 30 秒后从在线列表消失。
+注意：用户、token、消息都在内存里，重启 `http_server` 后需要重新注册；关页面不会主动登出，约 60 秒后从在线列表消失。
